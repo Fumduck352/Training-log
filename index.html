@@ -436,7 +436,44 @@ function normalizeState(loaded) {
       if (!s.__rotation.daySnapshots[w]) s.__rotation.daySnapshots[w] = { '1': null, '2': null, '3': null, '4': null };
     });
   }
+  if (!Array.isArray(s.__sessionLog)) s.__sessionLog = [];
   return s;
+}
+
+// Appends one completed-day entry to the session log (newest last), capped
+// to the most recent 300 so it can't grow without bound. Called the
+// instant a day transitions from not-done to done — never on every log/
+// skip tap, and never again once a day is already complete.
+function appendSessionLogEntry(sessionLog, entry) {
+  return [...sessionLog, entry].slice(-300);
+}
+
+// One row for the session log: today's date, which programme/week/day it
+// was, the pack it ran under (rotation only), and the logged/skipped
+// status of every exercise in that day.
+function buildSessionLogEntry(programme, week, day, dayDef, loggedIds, skippedIds) {
+  return {
+    date: new Date().toISOString().slice(0, 10),
+    programme,
+    week,
+    day,
+    label: dayDef.label,
+    packId: dayDef.packId || null,
+    exercises: dayDef.exercises.map(id => ({
+      id,
+      name: ALL_EXERCISES[id] ? ALL_EXERCISES[id].name : id,
+      status: skippedIds.includes(id) ? 'skipped' : loggedIds.includes(id) ? 'logged' : 'missing',
+    })),
+  };
+}
+
+// Only appends a log entry on the exact not-done -> done transition —
+// never on a later log/skip tap within an already-complete day, and never
+// when a day goes the other way (un-skipping something that un-completes
+// it, say) since that's not a "this day was carried out" moment.
+function logDayCompletionIfNeeded(sessionLog, wasComplete, nowComplete, programme, week, day, dayDef, loggedIds, skippedIds) {
+  if (wasComplete || !nowComplete) return sessionLog;
+  return appendSessionLogEntry(sessionLog, buildSessionLogEntry(programme, week, day, dayDef, loggedIds, skippedIds));
 }
 
 // Recomputes whether `dayNum` (in `week`) is fully covered by `coveredIds`
@@ -555,6 +592,12 @@ If a completed day sits frozen on an old pack for 2 months without you ever fini
 Brand-new exercises in Rotation show a red "set your starting weight" notice until you edit their weight once with the ✏️ pencil — after that it logs normally. A handful of exercise names are intentionally shared with Classic (e.g. Leg Press, Preacher Curl) because they're the exact same movement — their weight carries over.`,
   },
   {
+    title: 'History',
+    body: `The "🕑 History" button shows every day you've completed, newest first — the date, which week/day/label it was, which programme (and pack, for Rotation), and which exercises were logged vs. skipped that session.
+
+An entry is added the exact moment a day first goes green — not every time you tap Log or Skip, so it never duplicates. Resetting a programme clears only that programme's history, same as it clears only that programme's weights.`,
+  },
+  {
     title: 'Troubleshooting',
     body: `Logged in as the wrong person? Tap "Not [name]?" near the top to switch profiles cleanly.
 
@@ -592,6 +635,74 @@ function ManualModal({ onClose }) {
         <button
           onClick={onClose}
           style={{ width: '100%', padding: 10, borderRadius: 8, background: '#1d4ed8', border: 'none', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// Formats a 'YYYY-MM-DD' date string as e.g. "24 Nov 2026" without
+// needing a timezone-sensitive Date parse (the string is already a plain
+// calendar date, not an instant).
+function formatLogDate(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${d} ${months[m - 1]} ${y}`;
+}
+
+function HistoryModal({ sessionLog, onClose }) {
+  const entries = [...sessionLog].reverse();
+  return (
+    <div
+      onClick={onClose}
+      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', zIndex: 1000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        style={{ background: '#0c0a09', borderTop: '1px solid #1d4ed8', borderRadius: '16px 16px 0 0', width: '100%', maxWidth: 480, maxHeight: '85vh', overflowY: 'auto', padding: '16px', boxSizing: 'border-box' }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+          <div style={{ fontSize: 16, fontWeight: 700, color: '#f5f5f4' }}>🕑 History</div>
+          <button
+            onClick={onClose}
+            style={{ background: 'none', border: 'none', color: '#a8a29e', fontSize: 20, lineHeight: 1, cursor: 'pointer', padding: 4 }}
+          >
+            ✕
+          </button>
+        </div>
+
+        {entries.length === 0 ? (
+          <div style={{ fontSize: 13, color: '#78716c', textAlign: 'center', padding: '20px 0' }}>
+            No days completed yet — this fills in as you finish sessions.
+          </div>
+        ) : (
+          entries.map((e, i) => (
+            <div key={i} style={{ border: '1px solid #292524', borderRadius: 10, padding: '10px 12px', marginBottom: 8 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 }}>
+                <div style={{ fontSize: 13, fontWeight: 600, color: '#f5f5f4' }}>
+                  Week {e.week} · Day {e.day} — {e.label}
+                </div>
+                <div style={{ fontSize: 12, color: '#78716c' }}>{formatLogDate(e.date)}</div>
+              </div>
+              <div style={{ fontSize: 11, color: '#78716c', marginBottom: 6 }}>
+                {e.programme === 'rotation' ? `Rotation${e.packId ? ` · Pack ${e.packId}` : ''}` : 'Classic'}
+              </div>
+              <div style={{ fontSize: 12, color: '#a8a29e', display: 'flex', flexWrap: 'wrap', gap: '4px 10px' }}>
+                {e.exercises.map(ex => (
+                  <span key={ex.id} style={{ color: ex.status === 'skipped' ? '#57534e' : '#d6d3d1' }}>
+                    {ex.status === 'skipped' ? '⊘' : '✓'} {ex.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))
+        )}
+
+        <button
+          onClick={onClose}
+          style={{ width: '100%', padding: 10, borderRadius: 8, background: '#1d4ed8', border: 'none', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer', marginTop: 4 }}
         >
           Close
         </button>
@@ -995,6 +1106,7 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
   const [skippedIds, setSkippedIds] = useState([]);
   const [sessionDone, setSessionDone] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   useEffect(() => {
     setLoadError(false);
@@ -1051,8 +1163,9 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
     const nextMeta = isRotation
       ? updateRotationMetaAfterAction(exData.__rotation, week, day, coveredIds, activePack, daysForWeek[day].exercises, currentMonthIndex)
       : updateMetaAfterAction(exData.__meta, week, day, coveredIds);
+    const sessionLog = logDayCompletionIfNeeded(exData.__sessionLog, completedDaysForWeek[day], nextMeta.completedDays[week][day], programme, week, day, daysForWeek[day], nextLoggedIds, skippedIds);
 
-    persist({ ...exData, [id]: next, [metaKey]: nextMeta });
+    persist({ ...exData, [id]: next, [metaKey]: nextMeta, __sessionLog: sessionLog });
     setLoggedIds(nextLoggedIds);
   };
 
@@ -1074,8 +1187,9 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
     const nextMeta = isRotation
       ? updateRotationMetaAfterAction(exData.__rotation, week, day, coveredIds, activePack, daysForWeek[day].exercises, currentMonthIndex)
       : updateMetaAfterAction(exData.__meta, week, day, coveredIds);
+    const sessionLog = logDayCompletionIfNeeded(exData.__sessionLog, completedDaysForWeek[day], nextMeta.completedDays[week][day], programme, week, day, daysForWeek[day], loggedIds, nextSkippedIds);
 
-    persist({ ...exData, [metaKey]: nextMeta });
+    persist({ ...exData, [metaKey]: nextMeta, __sessionLog: sessionLog });
     setSkippedIds(nextSkippedIds);
   };
 
@@ -1092,7 +1206,9 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
     idsToReset.forEach(id => { resetExercises[id] = defaultExerciseState(id, ALL_EXERCISES[id]); });
     const metaKey = isRotation ? '__rotation' : '__meta';
     const resetMeta = isRotation ? defaultRotationMeta() : defaultMeta();
-    await persist({ ...exData, ...resetExercises, [metaKey]: resetMeta });
+    const programmeToReset = isRotation ? 'rotation' : 'classic';
+    const sessionLog = exData.__sessionLog.filter(e => e.programme !== programmeToReset);
+    await persist({ ...exData, ...resetExercises, [metaKey]: resetMeta, __sessionLog: sessionLog });
     setDay('1');
     setLoggedIds([]);
     setSkippedIds([]);
@@ -1191,6 +1307,12 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
           style={{ flex: 1, fontSize: 12, fontWeight: 600, padding: '6px 4px', background: '#1d4ed8', border: '1px solid #1d4ed8', color: '#fff', borderRadius: 8, cursor: 'pointer' }}
         >
           Week {week === 1 ? 2 : 1} →
+        </button>
+        <button
+          onClick={() => setHistoryOpen(true)}
+          style={{ flex: 1, fontSize: 12, fontWeight: 600, padding: '6px 4px', background: '#1d4ed8', border: '1px solid #1d4ed8', color: '#fff', borderRadius: 8, cursor: 'pointer' }}
+        >
+          🕑 History
         </button>
       </div>
 
@@ -1295,6 +1417,7 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
       </button>
 
       {manualOpen && <ManualModal onClose={() => setManualOpen(false)} />}
+      {historyOpen && <HistoryModal sessionLog={exData.__sessionLog} onClose={() => setHistoryOpen(false)} />}
     </div>
   );
 }
