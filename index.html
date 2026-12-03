@@ -57,23 +57,23 @@ const storage = {
 
 
 const EXERCISES = {
-  flatBench:      { name: 'Flat Bench',          sets: 3, repMin: 8,  repMax: 10, weight: 50,   unit: 'kg',      increment: 2.5, video: 'https://youtu.be/-zRQMqsOAwM' },
-  inclinePress:   { name: 'Incline Press',       sets: 3, repMin: 8,  repMax: 10, weight: 60,   unit: 'kg',      increment: 2.5, note: 'Barbell — or 20kg DBs each side', video: 'https://youtu.be/BVzqMrvU4_M' },
-  shoulderPress:  { name: 'Shoulder Press',      sets: 2, repMin: 10, repMax: 10, weight: 14,   unit: 'kg',      increment: 2, video: 'https://youtu.be/NTPcLnmrNhk' },
+  flatBench:      { name: 'Flat Bench',          sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 50,   unit: 'kg',      increment: 2.5, video: 'https://youtu.be/-zRQMqsOAwM' },
+  inclinePress:   { name: 'Incline Press',       sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 60,   unit: 'kg',      increment: 2.5, note: 'Barbell — or 20kg DBs each side', video: 'https://youtu.be/BVzqMrvU4_M' },
+  shoulderPress:  { name: 'Shoulder Press',      sets: 2, strengthFocus: true, repMin: 6, repMax: 8, weight: 14,   unit: 'kg',      increment: 2, video: 'https://youtu.be/NTPcLnmrNhk' },
   cableLateral:   { name: 'Cable Lateral Raise', sets: 2, repMin: 12, repMax: 12, weightL: 14,  weightR: 9, unit: 'kg', increment: 1, caution: true, note: 'Right side limited by tennis elbow — go up only if comfortable', video: 'https://youtu.be/GyEhmd4F3-4' },
   ropePressdown:  { name: 'Rope Pressdown',      sets: 2, repMin: 10, repMax: 12, weight: 50,   unit: 'kg',      increment: 2.5, video: 'https://youtu.be/pxXsgA4xVjU' },
   lowHighFly:     { name: 'Low-High Fly',        sets: 2, repMin: 10, repMax: 12, weight: 23,   unit: 'kg',      increment: 2, video: 'https://youtu.be/gi-OZrvENC4' },
-  latPulldown:    { name: 'Lat Pulldown',        sets: 3, repMin: 10, repMax: 10, weight: 64,   unit: 'kg',      increment: 2.5, video: 'https://youtu.be/Q-Xkq9vFXGQ' },
-  singleArmRow:   { name: 'Single Arm Row',      sets: 3, repMin: 10, repMax: 10, weight: 22,   unit: 'kg',      increment: 2, video: 'https://youtu.be/hxhRrc3NT44' },
+  latPulldown:    { name: 'Lat Pulldown',        sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 64,   unit: 'kg',      increment: 2.5, video: 'https://youtu.be/Q-Xkq9vFXGQ' },
+  singleArmRow:   { name: 'Single Arm Row',      sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 22,   unit: 'kg',      increment: 2, video: 'https://youtu.be/hxhRrc3NT44' },
   ezBarCurl:      { name: 'EZ Bar Curl',         sets: 3, repMin: 8,  repMax: 8,  weight: 30,   unit: 'kg',      increment: 2.5, caution: true, note: 'Watch right elbow', video: 'https://youtu.be/SxOSviW-wJU' },
   farmersCarry:   { name: "Farmer's Carry",      sets: 3, repMin: 0,  repMax: 0,  weight: 20,   unit: 'kg/hand', increment: 2.5, noReps: true },
-  legPress:       { name: 'Leg Press',           sets: 3, repMin: 8,  repMax: 8,  weight: 82,   unit: 'kg',      increment: 5, video: 'https://youtu.be/vVK6m3V-8aE' },
-  rdl:            { name: 'RDL',                 sets: 3, repMin: 8,  repMax: 8,  weight: 55,   unit: 'kg',      increment: 2.5, video: 'https://youtu.be/GQn0TkXuC3Y' },
+  legPress:       { name: 'Leg Press',           sets: 3, strengthFocus: true, repMin: 6, repMax: 8,  weight: 82,   unit: 'kg',      increment: 5, video: 'https://youtu.be/vVK6m3V-8aE' },
+  rdl:            { name: 'RDL',                 sets: 3, strengthFocus: true, repMin: 6, repMax: 8,  weight: 55,   unit: 'kg',      increment: 2.5, video: 'https://youtu.be/GQn0TkXuC3Y' },
   walkingLunges:  { name: 'Walking Lunges',      sets: 3, repMin: 10, repMax: 12, weight: 14,   unit: 'kg DBs',  increment: 2 },
   seatedLegCurl:  { name: 'Seated Leg Curl',     sets: 3, repMin: 12, repMax: 12, weight: 54,   unit: 'kg',      increment: 5, video: 'https://youtu.be/S0_Eo79xYCU' },
   proneLegCurl:   { name: 'Prone Leg Curl',      sets: 2, repMin: 10, repMax: 12, weight: 36,   unit: 'kg',      increment: 5, video: 'https://youtu.be/S0_Eo79xYCU' },
   calfRaises:     { name: 'Calf Raises',         sets: 2, repMin: 12, repMax: 15, weight: 30,   unit: 'kg',      increment: 5, video: 'https://youtu.be/8UgBU3eZ1nA' },
-  closeGripBench: { name: 'Close Grip Bench',    sets: 3, repMin: 6,  repMax: 8,  weight: 50,   unit: 'kg',      increment: 2.5, caution: true, note: 'Watch right elbow', video: 'https://youtu.be/ntanm3fUnU4' },
+  closeGripBench: { name: 'Close Grip Bench',    sets: 3, strengthFocus: true, repMin: 6, repMax: 8,  weight: 50,   unit: 'kg',      increment: 2.5, caution: true, note: 'Watch right elbow', video: 'https://youtu.be/ntanm3fUnU4' },
   preacherCurl:   { name: 'Preacher Curl',       sets: 2, repMin: 12, repMax: 12, weight: 25,   unit: 'kg',      increment: 2.5, caution: true, note: 'Watch right elbow', video: 'https://youtu.be/uIyvhUwUewY' },
   hammerCurl:     { name: 'Hammer Curl',         sets: 3, repMin: 10, repMax: 10, weight: 12,   unit: 'kg',      increment: 2,   caution: true, note: 'Watch right elbow', video: 'https://youtu.be/DnJ5TDPTtZA' },
   landmineTwist:  { name: 'Landmine Twist',      sets: 3, repMin: 10, repMax: 10, weight: 10,   unit: 'kg',      increment: 2.5, note: 'Reps are per side — start light (empty bar or 5–10kg on the end). First session is a calibration session.' },
@@ -108,54 +108,54 @@ const WEEKS = {
 // everything else gets its own id and its own starting weight so no
 // history is ever merged across genuinely different movements.
 const ROTATION_EXERCISES = {
-  barbellOverheadPress:  { name: 'Barbell Overhead Press',  sets: 3, repMin: 8, repMax: 10, weight: 30, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/qnY7Aazu8DI' },
+  barbellOverheadPress:  { name: 'Barbell Overhead Press',  sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 30, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/qnY7Aazu8DI' },
   flatDumbbellFly:       { name: 'Flat Dumbbell Fly',       sets: 3, repMin: 8, repMax: 10, weight: 10, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/Sw62ds4y24g' },
   dumbbellLateralRaise:  { name: 'Dumbbell Lateral Raise',  sets: 3, repMin: 8, repMax: 10, weight: 8,  unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/lM7eUJ6rrnQ' },
-  machineShoulderPress:  { name: 'Machine Shoulder Press',  sets: 3, repMin: 8, repMax: 10, weight: 20, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/4iQtfrOgCXw' },
+  machineShoulderPress:  { name: 'Machine Shoulder Press',  sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 20, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/4iQtfrOgCXw' },
   flatCableCrossover:    { name: 'Flat Cable Crossover',    sets: 3, repMin: 8, repMax: 10, weight: 15, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/9jid3Z4FoZk' },
   cableReverseFly:       { name: 'Cable Reverse Fly',       sets: 3, repMin: 8, repMax: 10, weight: 10, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/96nHyeMaJIA' },
   vBarPressdown:         { name: 'V-Bar Pressdown',         sets: 3, repMin: 8, repMax: 10, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/MFA9m259m8w' },
-  flatDumbbellPress:     { name: 'Flat Dumbbell Press',     sets: 3, repMin: 8, repMax: 10, weight: 20, unit: 'kg', increment: 2,   needsWeight: true, video: 'https://youtu.be/mI7rHrFIF1Q' },
+  flatDumbbellPress:     { name: 'Flat Dumbbell Press',     sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 20, unit: 'kg', increment: 2,   needsWeight: true, video: 'https://youtu.be/mI7rHrFIF1Q' },
   inclineCableFly:       { name: 'Incline Cable Fly',       sets: 3, repMin: 8, repMax: 10, weight: 12, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/mI7rHrFIF1Q' },
   straightBarPressdown:  { name: 'Straight-Bar Pressdown',  sets: 3, repMin: 8, repMax: 10, weight: 45, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/0oh42lFzUW4' },
-  inclineSmithPress:     { name: 'Incline Smith-Machine Press', sets: 3, repMin: 8, repMax: 10, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/IzMElRM1MJ8' },
+  inclineSmithPress:     { name: 'Incline Smith-Machine Press', sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/IzMElRM1MJ8' },
   declineCableFly:       { name: 'Decline Cable Fly',       sets: 3, repMin: 8, repMax: 10, weight: 12, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/gi-OZrvENC4' },
   dumbbellReverseFly:    { name: 'Dumbbell Reverse Fly',    sets: 3, repMin: 8, repMax: 10, weight: 8,  unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/sX4iqawqZbI' },
   splitRopePressdown:    { name: 'Split-Rope Pressdown',    sets: 3, repMin: 8, repMax: 10, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/2awXItoJCqY' },
   inclineDumbbellFly:    { name: 'Incline Dumbbell Fly',    sets: 3, repMin: 8, repMax: 10, weight: 10, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/iDgCyN7HcJI' },
   declineCableCrossover: { name: 'Decline Cable Crossover', sets: 3, repMin: 8, repMax: 10, weight: 15, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/gi-OZrvENC4' },
 
-  horizontalMachineRow:  { name: 'Horizontal Machine Row',  sets: 3, repMin: 8, repMax: 10, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/E2St0TwLrjw' },
+  horizontalMachineRow:  { name: 'Horizontal Machine Row',  sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/E2St0TwLrjw' },
   straightArmPulldown:   { name: 'Straight-Arm Pulldown',   sets: 3, repMin: 8, repMax: 10, weight: 25, unit: 'kg', increment: 2,   needsWeight: true, video: 'https://youtu.be/PXY8XcXcdvo' },
   closeGripEzBarCurl:    { name: 'Close-Grip EZ-Bar Curl',  sets: 3, repMin: 8, repMax: 10, weight: 25, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/1a1231mP_UE' },
   frontPlank:            { name: 'Front Plank', sets: 2, repMin: 0, repMax: 0, weight: 30, unit: 'sec', increment: 10, noReps: true, needsWeight: true, effortLabel: 'hold', setLabel: 'Hold', note: 'Weight field tracks seconds held — Easy/Hard is how the hold felt, not a weight.', video: 'https://youtu.be/bafJQhIzxh8' },
-  triBarLatPulldown:     { name: 'Tri-Bar Lat Pulldown',    sets: 3, repMin: 8, repMax: 10, weight: 55, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/mAxog7Uj-ME' },
+  triBarLatPulldown:     { name: 'Tri-Bar Lat Pulldown',    sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 55, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/mAxog7Uj-ME' },
   dumbbellPullover:      { name: 'Dumbbell Pullover',       sets: 3, repMin: 8, repMax: 10, weight: 14, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/6-IJQtu4VOA' },
   reverseEzBarCurl:      { name: 'Reverse EZ-Bar Curl',     sets: 3, repMin: 8, repMax: 10, weight: 20, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/_IQNi_8tHjw' },
   hangingLegRaise:       { name: 'Hanging Leg Raise',       sets: 2, repMin: 8, repMax: 12, weight: 0,  unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/RLnK0zcjKWw' },
-  underhandLatPulldown:  { name: 'Underhand Lat Pulldown',  sets: 3, repMin: 8, repMax: 10, weight: 55, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/GC-tzGcQgYU' },
+  underhandLatPulldown:  { name: 'Underhand Lat Pulldown',  sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 55, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/GC-tzGcQgYU' },
   barbellCurl:           { name: 'Barbell Curl',            sets: 3, repMin: 8, repMax: 10, weight: 25, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/Qx7_xP6k3LI' },
   cableHammerCurl:       { name: 'Cable Hammer Curl',       sets: 3, repMin: 8, repMax: 10, weight: 20, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/9zgNmXwGo0w' },
   russianTwist:          { name: 'Russian Twist', sets: 2, repMin: 12, repMax: 15, weight: 0, unit: 'kg', increment: 2.5, needsWeight: true, note: 'Bodyweight to start — add a plate once it’s easy.', video: 'https://youtu.be/FD2PIykhHfQ' },
-  shoulderWidthLatPulldown: { name: 'Shoulder-Width Lat Pulldown', sets: 3, repMin: 8, repMax: 10, weight: 55, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/2F5VjghofqU' },
-  wideGripCableRow:      { name: 'Wide-Grip Cable Row',     sets: 3, repMin: 8, repMax: 10, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/Q-Xkq9vFXGQ' },
+  shoulderWidthLatPulldown: { name: 'Shoulder-Width Lat Pulldown', sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 55, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/2F5VjghofqU' },
+  wideGripCableRow:      { name: 'Wide-Grip Cable Row',     sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/Q-Xkq9vFXGQ' },
   spiderCurl:            { name: 'Spider Curl',             sets: 3, repMin: 8, repMax: 10, weight: 18, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/OSF2wG4ZZoU' },
   zottmanCurl:           { name: 'Zottman Curl',            sets: 3, repMin: 8, repMax: 10, weight: 10, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/E3EFTCk9r2o' },
-  pendlayRow:            { name: 'Pendlay Row',             sets: 3, repMin: 8, repMax: 10, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/wQ2hYLHuyd8' },
-  underhandEzBarRow:     { name: 'Underhand EZ-Bar Bent-Over Row', sets: 3, repMin: 8, repMax: 10, weight: 35, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/aYoJ5aBMli0' },
+  pendlayRow:            { name: 'Pendlay Row',             sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/wQ2hYLHuyd8' },
+  underhandEzBarRow:     { name: 'Underhand EZ-Bar Bent-Over Row', sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 35, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/aYoJ5aBMli0' },
   inclineDumbbellCurl:   { name: 'Incline Dumbbell Curl',   sets: 3, repMin: 8, repMax: 10, weight: 10, unit: 'kg', increment: 1,   needsWeight: true, video: 'https://youtu.be/DRQyu3BP410' },
   stabilityBallCrunch:   { name: 'Stability-Ball Crunch', sets: 2, repMin: 12, repMax: 15, weight: 0, unit: 'kg', increment: 2.5, needsWeight: true, note: 'Bodyweight to start — add a plate once it’s easy.', video: 'https://youtu.be/Sb-aEfV-H1U' },
-  verticalGripMachineRow:{ name: 'Vertical-Grip Machine Row', sets: 3, repMin: 8, repMax: 10, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/xktkLC5ImSg' },
+  verticalGripMachineRow:{ name: 'Vertical-Grip Machine Row', sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/xktkLC5ImSg' },
 
   legCurlMachine:        { name: 'Leg Curl',                sets: 3, repMin: 8, repMax: 10, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/S0_Eo79xYCU' },
   reverseLunge:          { name: 'Reverse Lunge',           sets: 3, repMin: 8, repMax: 10, weight: 14, unit: 'kg DBs', increment: 2, needsWeight: true, video: 'https://youtu.be/RmUYQwIs-0E' },
-  backSquat:             { name: 'Back Squat',               sets: 3, repMin: 8, repMax: 10, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/ZZIxNBOlEVE' },
+  backSquat:             { name: 'Back Squat',               sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/ZZIxNBOlEVE' },
   legPressCalfRaise:     { name: 'Leg-Press Calf Raise',    sets: 2, repMin: 12, repMax: 15, weight: 60, unit: 'kg', increment: 5, needsWeight: true, video: 'https://youtu.be/dqg0pOg9yLQ' },
-  hipThrust:             { name: 'Hip Thrust',               sets: 3, repMin: 8, repMax: 10, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/SiaUXSGIA_A' },
+  hipThrust:             { name: 'Hip Thrust',               sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/SiaUXSGIA_A' },
   legExtension:          { name: 'Leg Extension',           sets: 3, repMin: 8, repMax: 10, weight: 40, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/V43iC_11YiM' },
   forwardLunge:          { name: 'Forward Lunge',           sets: 3, repMin: 8, repMax: 10, weight: 14, unit: 'kg DBs', increment: 2, needsWeight: true, video: 'https://youtu.be/h_ih-RgqRqg' },
   dumbbellCalfRaise:     { name: 'Dumbbell Calf Raise',     sets: 2, repMin: 12, repMax: 15, weight: 16, unit: 'kg', increment: 2, needsWeight: true, video: 'https://youtu.be/8UgBU3eZ1nA' },
-  cyclistSquat:          { name: 'Cyclist Squat',            sets: 3, repMin: 8, repMax: 10, weight: 30, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/mSQVnaDqg5M' },
+  cyclistSquat:          { name: 'Cyclist Squat',            sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 30, unit: 'kg', increment: 2.5, needsWeight: true, video: 'https://youtu.be/mSQVnaDqg5M' },
 
   rowingMachine:         { name: 'Rowing Machine', sets: 1, repMin: 0, repMax: 0, weight: 10, unit: 'min', increment: 1, noReps: true, needsWeight: true, effortLabel: 'session', setLabel: 'Effort', note: 'Weight field tracks minutes — log the resistance/incline level you used in the notes below. Easy/Hard is how the effort felt, not a weight.', video: 'https://youtu.be/nXjQVa1O2yE' },
   crossTrainer:          { name: 'Cross Trainer',  sets: 1, repMin: 0, repMax: 0, weight: 10, unit: 'min', increment: 1, noReps: true, needsWeight: true, effortLabel: 'session', setLabel: 'Effort', note: 'Weight field tracks minutes — log the resistance/incline level you used in the notes below. Easy/Hard is how the effort felt, not a weight.', video: 'https://youtu.be/9VfNgAHtaaU' },
@@ -535,6 +535,36 @@ function applyVerdict(ex, cur, verdict) {
   return { weight: +Number(weight).toFixed(2), hardStreak };
 }
 
+// Default rest time between sets. Heavy/low-rep compound lifts get longer
+// rest (needed to recover enough to hit the next heavy set); everything
+// else gets a shorter default. Carries/holds get a flat 60s.
+function getRestSeconds(ex) {
+  if (ex.noReps) return 60;
+  return ex.strengthFocus ? 150 : 75;
+}
+
+// Vibrates (where supported) and plays a short beep via the Web Audio API
+// when a rest timer hits zero. Both are best-effort — wrapped so a browser
+// without one or the other (or blocking audio before any user gesture)
+// never throws.
+function playRestDoneAlert() {
+  try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch {}
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.frequency.value = 880;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    gain.gain.setValueAtTime(0.2, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.5);
+  } catch {}
+}
+
 const MANUAL_SECTIONS = [
   {
     title: 'Getting Started',
@@ -572,6 +602,18 @@ If you do mark individual sets, the app resolves an overall verdict from them in
 Weight progression is simple: Easy adds one increment to the weight. No Change leaves the weight exactly where it is. A single Hard just gets noted — it takes two Hard sessions in a row to actually drop the weight by one increment (then the streak resets). Reps always stay at the exercise's normal target; the app doesn't move them around.
 
 Farmer's Carry and Suitcase Carry are weight-only (no reps to track) and follow the same Easy / No Change / Hard rule.`,
+  },
+  {
+    title: 'Rep Ranges — Strength vs Muscle',
+    body: `Every exercise now shows a short badge when you open it, telling you which kind of set you're doing:
+
+💪 Heavy, low reps (6–8) — the main compound lifts (bench, press, pulldown, row, squat and hip-hinge movements). Push these close to failure; the lower rep count with a heavier weight is what drives strength specifically.
+
+🔁 Moderate reps (usually 8–12, some higher) — accessory and isolation work (curls, raises, pressdowns, calf raises, carries). These build muscle just as well at moderate reps, with less joint stress than pushing them heavy — relevant for anyone managing elbow or wrist discomfort.
+
+The reasoning: research shows muscle growth is fairly similar across a wide rep range as long as you train close to failure, but strength specifically responds best to heavier loads and lower reps on the big lifts. Since the goal here is strength and muscle together, the main lifts moved to 6–8 while the smaller accessory movements stayed where they were.
+
+Each exercise also has a "⏱ Start Rest" button, defaulting to 2m30s for the heavy compound lifts and 1m15s for accessory work (1 minute for carries/holds) — long enough to recover for the next heavy set without turning the session into an all-day affair. It counts down, vibrates and beeps when it hits zero (where your device supports it), and "Skip" cancels it early if you don't need the full rest.`,
   },
   {
     title: 'Elbow / Injury Notes',
@@ -750,6 +792,19 @@ function ExerciseCard({ id, ex, data, onLog, onSaveNotes, onEditWeight, skipped,
   const [editW, setEditW] = useState('');
   const [editWL, setEditWL] = useState('');
   const [editWR, setEditWR] = useState('');
+  const [restRemaining, setRestRemaining] = useState(null); // null = idle, 0 = just finished, >0 = counting down
+  const restDuration = getRestSeconds(ex);
+
+  useEffect(() => {
+    if (restRemaining === null) return;
+    if (restRemaining <= 0) {
+      playRestDoneAlert();
+      const t = setTimeout(() => setRestRemaining(null), 4000);
+      return () => clearTimeout(t);
+    }
+    const t = setTimeout(() => setRestRemaining(r => (r === null ? null : r - 1)), 1000);
+    return () => clearTimeout(t);
+  }, [restRemaining]);
 
   const weightLabel = ex.weightL !== undefined
     ? `L ${data.weightL}${ex.unit} / R ${data.weightR}${ex.unit}`
@@ -896,6 +951,17 @@ function ExerciseCard({ id, ex, data, onLog, onSaveNotes, onEditWeight, skipped,
 
       {open && !skipped && (
         <div style={{ borderTop: '1px solid #292524', padding: '12px 14px' }}>
+          {!ex.noReps && (
+            ex.strengthFocus ? (
+              <div style={{ fontSize: 12, color: '#93c5fd', background: 'rgba(29,78,216,0.15)', border: '1px solid rgba(29,78,216,0.4)', borderRadius: 8, padding: '7px 10px', marginBottom: 10 }}>
+                💪 Heavy, low reps — push close to failure ({ex.repMin}–{ex.repMax})
+              </div>
+            ) : (
+              <div style={{ fontSize: 12, color: '#86efac', background: 'rgba(22,101,52,0.15)', border: '1px solid rgba(22,101,52,0.4)', borderRadius: 8, padding: '7px 10px', marginBottom: 10 }}>
+                🔁 Moderate reps — still train close to failure ({ex.repMin}–{ex.repMax})
+              </div>
+            )
+          )}
           {data.needsWeight && (
             <div style={{ fontSize: 12, color: '#fca5a5', background: 'rgba(127,29,29,0.3)', border: '1px solid rgba(220,38,38,0.4)', borderRadius: 8, padding: '7px 10px', marginBottom: 10 }}>
               ⚠ New exercise — set your starting weight with the ✏️ pencil above before logging.
@@ -935,6 +1001,31 @@ function ExerciseCard({ id, ex, data, onLog, onSaveNotes, onEditWeight, skipped,
               </div>
             </div>
           ))}
+
+          {restRemaining === null ? (
+            <button
+              onClick={() => setRestRemaining(restDuration)}
+              style={{ width: '100%', padding: 8, borderRadius: 8, background: 'none', border: '1px solid #3f3f46', color: '#93c5fd', fontSize: 12, fontWeight: 600, cursor: 'pointer', marginTop: 2 }}
+            >
+              ⏱ Start Rest ({restDuration}s)
+            </button>
+          ) : restRemaining > 0 ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 2 }}>
+              <div style={{ flex: 1, textAlign: 'center', fontSize: 18, fontWeight: 700, color: '#93c5fd', background: 'rgba(29,78,216,0.15)', border: '1px solid rgba(29,78,216,0.4)', borderRadius: 8, padding: '8px' }}>
+                ⏱ {Math.floor(restRemaining / 60)}:{String(restRemaining % 60).padStart(2, '0')}
+              </div>
+              <button
+                onClick={() => setRestRemaining(null)}
+                style={{ padding: '8px 14px', borderRadius: 8, background: 'none', border: '1px solid #3f3f46', color: '#a8a29e', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}
+              >
+                Skip
+              </button>
+            </div>
+          ) : (
+            <div style={{ textAlign: 'center', fontSize: 14, fontWeight: 700, color: '#86efac', padding: 8, marginTop: 2 }}>
+              ✅ Rest done — go again
+            </div>
+          )}
 
           <div style={{ marginTop: 10 }}>
             <textarea
