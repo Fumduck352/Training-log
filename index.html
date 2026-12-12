@@ -637,7 +637,9 @@ Brand-new exercises in Rotation show a red "set your starting weight" notice unt
     title: 'History',
     body: `The "🕑 History" button shows every day you've completed, newest first — the date, which week/day/label it was, which programme (and pack, for Rotation), and which exercises were logged vs. skipped that session.
 
-An entry is added the exact moment a day first goes green — not every time you tap Log or Skip, so it never duplicates. Resetting a programme clears only that programme's history, same as it clears only that programme's weights.`,
+An entry is added the exact moment a day first goes green — not every time you tap Log or Skip, so it never duplicates. Resetting a programme clears only that programme's history, same as it clears only that programme's weights.
+
+The "⬇ Export CSV" button inside History downloads a date/exercise/weight/reps file built from each exercise's own stored history — useful for backing up your numbers or copying them into another app by hand. It only covers each exercise's most recent 6 sessions, since that's all this app keeps on your phone per exercise, not a full lifetime log.`,
   },
   {
     title: 'Troubleshooting',
@@ -694,8 +696,75 @@ function formatLogDate(dateStr) {
   return `${d} ${months[m - 1]} ${y}`;
 }
 
-function HistoryModal({ sessionLog, onClose }) {
+// Builds one CSV row per logged set, from every exercise's own history —
+// which is the only per-set/per-weight record this app keeps on the
+// phone, capped to each exercise's most recent 6 sessions. (The session
+// log above records which days were done, not individual set/rep/weight
+// detail, so it isn't a source for this export.)
+function buildExportRows(exData) {
+  const rows = [];
+  Object.entries(ALL_EXERCISES).forEach(([id, ex]) => {
+    const data = exData[id];
+    if (!data || !Array.isArray(data.history)) return;
+    data.history.forEach(h => {
+      const sets = h.sets || [];
+      if (sets.length === 0) {
+        rows.push({ date: h.date, exercise: ex.name, weight: h.weightLabel, set: '', reps: '', mark: '' });
+      } else {
+        sets.forEach((s, i) => {
+          rows.push({
+            date: h.date,
+            exercise: ex.name,
+            weight: h.weightLabel,
+            set: i + 1,
+            reps: s.reps !== undefined ? s.reps : '',
+            mark: s.mark || '',
+          });
+        });
+      }
+    });
+  });
+  rows.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  return rows;
+}
+
+function csvEscape(value) {
+  const s = String(value === undefined || value === null ? '' : value);
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+function rowsToCSV(rows) {
+  const header = ['Date', 'Exercise', 'Weight', 'Set', 'Reps', 'Mark'];
+  const lines = [header.join(',')];
+  rows.forEach(r => {
+    lines.push([r.date, r.exercise, r.weight, r.set, r.reps, r.mark].map(csvEscape).join(','));
+  });
+  return lines.join('\n');
+}
+
+// Triggers a browser download of the given text as a file — works the
+// same way on mobile Safari/Chrome (prompts to save to Files/Downloads)
+// as on desktop.
+function downloadCSV(filename, csvString) {
+  const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function HistoryModal({ sessionLog, exData, profileName, onClose }) {
   const entries = [...sessionLog].reverse();
+  const handleExport = () => {
+    const rows = buildExportRows(exData);
+    const csv = rowsToCSV(rows);
+    const today = new Date().toISOString().slice(0, 10);
+    downloadCSV(`training-log-${profileName.toLowerCase()}-${today}.csv`, csv);
+  };
   return (
     <div
       onClick={onClose}
@@ -713,6 +782,16 @@ function HistoryModal({ sessionLog, onClose }) {
           >
             ✕
           </button>
+        </div>
+
+        <button
+          onClick={handleExport}
+          style={{ width: '100%', padding: 8, borderRadius: 8, background: 'none', border: '1px solid #3f3f46', color: '#93c5fd', fontSize: 12, fontWeight: 600, cursor: 'pointer', marginBottom: 4 }}
+        >
+          ⬇ Export CSV (date, exercise, weight, reps)
+        </button>
+        <div style={{ fontSize: 11, color: '#57534e', marginBottom: 14 }}>
+          Covers each exercise's most recent 6 sessions — that's all this app keeps stored per exercise, not a full lifetime history.
         </div>
 
         {entries.length === 0 ? (
@@ -1508,7 +1587,7 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
       </button>
 
       {manualOpen && <ManualModal onClose={() => setManualOpen(false)} />}
-      {historyOpen && <HistoryModal sessionLog={exData.__sessionLog} onClose={() => setHistoryOpen(false)} />}
+      {historyOpen && <HistoryModal sessionLog={exData.__sessionLog} exData={exData} profileName={profileName} onClose={() => setHistoryOpen(false)} />}
     </div>
   );
 }
