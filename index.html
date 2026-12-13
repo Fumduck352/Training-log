@@ -543,6 +543,27 @@ function getRestSeconds(ex) {
   return ex.strengthFocus ? 150 : 75;
 }
 
+// Shared by ExerciseCard and SessionSummary so both display verdicts the
+// same way.
+function markLabel(m) {
+  return m === 'easy' ? 'Easy' : m === 'hard' ? 'Hard' : m === 'noChange' ? 'No Change' : '';
+}
+
+// Describes one history entry's sets for display. Per-set marks when any
+// were actually toggled; otherwise falls back to the entry's overall
+// resolved verdict (stored once per entry, not per set) — covers a
+// session logged purely via the bottom Easy/No Change/Hard buttons with
+// no individual set toggled. Older entries predating that field simply
+// show reps with no verdict suffix, same as before.
+function describeHistorySets(ex, entry) {
+  const anyMark = entry.sets.some(s => s.mark);
+  if (anyMark) {
+    return entry.sets.map(s => ex.noReps ? (markLabel(s.mark) || '–') : `${s.reps}${s.mark ? `(${markLabel(s.mark)})` : ''}`).join(', ');
+  }
+  const base = entry.sets.map(s => ex.noReps ? '–' : `${s.reps}`).join(', ');
+  return entry.verdict ? `${base} — ${markLabel(entry.verdict)}` : base;
+}
+
 // Vibrates (where supported) and plays a short beep via the Web Audio API
 // when a rest timer hits zero. Both are best-effort — wrapped so a browser
 // without one or the other (or blocking audio before any user gesture)
@@ -924,8 +945,6 @@ function ExerciseCard({ id, ex, data, onLog, onSaveNotes, onEditWeight, skipped,
     setEditingWeight(false);
   };
 
-  const markLabel = m => (m === 'easy' ? 'Easy' : m === 'hard' ? 'Hard' : m === 'noChange' ? 'No Change' : '');
-
   const summaryText = (() => {
     const wLabel = ex.weightL !== undefined ? `L ${data.weightL}kg / R ${data.weightR}kg` : `${data.weight}${ex.unit}`;
     const setsDesc = sets.map((s, i) => {
@@ -1159,7 +1178,7 @@ function ExerciseCard({ id, ex, data, onLog, onSaveNotes, onEditWeight, skipped,
 
           {last && (
             <div style={{ fontSize: 14, color: '#f5f5f4', marginTop: 10 }}>
-              Last ({last.weightLabel}): {last.sets.map(s => ex.noReps ? (markLabel(s.mark) || '–') : `${s.reps}${s.mark ? `(${markLabel(s.mark)})` : ''}`).join(', ')}
+              Last ({last.weightLabel}): {describeHistorySets(ex, last)}
             </div>
           )}
         </div>
@@ -1183,7 +1202,7 @@ function SessionSummary({ day, exData, loggedIds, skippedIds, onDone, profileId 
       const ex = ALL_EXERCISES[id];
       const last = exData[id].history[exData[id].history.length - 1];
       if (!last) return null;
-      const setsDesc = last.sets.map(s => ex.noReps ? (s.mark || 'no mark') : `${s.reps}${s.mark ? ` (${s.mark})` : ''}`).join(', ');
+      const setsDesc = describeHistorySets(ex, last);
       return `• ${ex.name} (${last.weightLabel}): ${setsDesc}`;
     }).filter(Boolean).join('\n');
 
@@ -1318,12 +1337,12 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
       const result = applyVerdict(ex, { weight: cur.weightL, hardStreak: cur.hardStreak }, verdict);
       next.weightL = result.weight;
       next.hardStreak = result.hardStreak;
-      next.history.push({ date: today, weightLabel: `L${next.weightL}/R${cur.weightR}`, sets: historySets });
+      next.history.push({ date: today, weightLabel: `L${next.weightL}/R${cur.weightR}`, sets: historySets, verdict });
     } else {
       const result = applyVerdict(ex, cur, verdict);
       next.weight = result.weight;
       next.hardStreak = result.hardStreak;
-      next.history.push({ date: today, weightLabel: `${next.weight}${ex.unit}`, sets: historySets });
+      next.history.push({ date: today, weightLabel: `${next.weight}${ex.unit}`, sets: historySets, verdict });
     }
     next.history = next.history.slice(-6);
 
