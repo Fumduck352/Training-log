@@ -80,8 +80,17 @@ app.use(express.json());
 // ---- Version check ----
 // Long-lived tabs (people who never close the app) never pick up a new
 // deploy on their own. The client polls this and reloads itself the
-// moment index.html's mtime changes, instead of running stale JS forever.
+// moment the reported version changes, instead of running stale JS
+// forever. Prefer Render's own git-commit env var: it's guaranteed to
+// differ between any two deploys. index.html's mtime is only a fallback
+// for environments without it (e.g. running server.js locally) — on
+// Render itself, a build/cache quirk can leave two different deploys
+// reporting the same file mtime, which silently defeats this whole
+// mechanism (a tab can then run stale JS indefinitely without ever
+// detecting a newer deploy exists).
 app.get('/api/version', (req, res) => {
+  const commitVersion = process.env.RENDER_GIT_COMMIT;
+  if (commitVersion) return res.json({ version: commitVersion });
   fs.stat(INDEX_PATH, (err, stats) => {
     if (err) return res.status(500).json({ error: 'stat failed' });
     res.json({ version: stats.mtimeMs });
