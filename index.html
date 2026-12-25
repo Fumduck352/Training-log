@@ -335,9 +335,9 @@ const SKI_EXERCISES = {
   ski_pulldown:      skiEx('underhandLatPulldown', 'Underhand Lat Pulldown', [[3,6,8],[3,6,8],[3,6,8],[2,6,8]]),
   ski_row:           skiEx('singleArmRow', 'Single Arm Row', [[3,6,8],[3,6,8],[3,6,8],[2,6,8]]),
   ski_lateral:       skiEx('cableLateral', 'Cable Lateral Raise', [[2,12,12],[2,12,12],[2,12,12],[1,12,12]], { note: 'Keep the right arm comfortable.' }),
-  ski_curl:          skiEx('barbellCurl', 'Barbell Curl', [[3,8,10],[3,8,10],[2,8,10],[1,8,10]]),
+  ski_curl:          skiEx('barbellCurl', 'Barbell Curl', [[2,8,10],[2,8,10],[2,8,10],[1,8,10]]),
   ski_pressdown:     skiEx('straightBarPressdown', 'Straight-Bar Pressdown', [[3,8,10],[3,8,10],[2,8,10],[1,8,10]]),
-  ski_backExtension: skiEx(null, 'Back Extension', [[3,10,12],[3,10,12],[2,10,12],[1,10,12]], { needsWeight: false, note: 'Bodyweight to start.' }),
+  ski_backExtension: skiEx(null, 'Back Extension', [[2,10,12],[2,10,12],[2,10,12],[1,10,12]], { needsWeight: false, note: 'Bodyweight to start.' }),
   ski_bike:          skiEx('uprightBicycle', 'Bike Intervals', [[1,0,0],[1,0,0],[1,0,0],[1,0,0]], { weight: 16, unit: 'min', increment: 1, noReps: true, needsWeight: false, effortLabel: 'session', setLabel: 'Effort',
     phaseNotes: ['8 x 1 min hard / 1 min easy.', '10 x 1 min hard / 1 min easy.', '6 x 90 sec hard / 1 min easy.', 'Easy spin only after 10 February.'] }),
 
@@ -355,7 +355,7 @@ Object.assign(ALL_EXERCISES, SKI_EXERCISES);
 
 const SKI_DAYS = {
   '1': { label: 'Ski Legs',  exercises: ['ski_legPress', 'ski_rdl', 'ski_reverseLunge', 'ski_legCurl', 'ski_calfRaises'] },
-  '2': { label: 'Ski Upper', exercises: ['ski_dbPress', 'ski_shoulderPress', 'ski_pulldown', 'ski_row', 'ski_lateral', 'ski_curl', 'ski_pressdown', 'ski_backExtension', 'ski_bike'] },
+  '2': { label: 'Ski Upper', exercises: ['ski_dbPress', 'ski_shoulderPress', 'ski_pulldown', 'ski_row', 'ski_curl', 'ski_backExtension', 'ski_bike'] },
   '3': { label: 'Ski Fit',   exercises: ['ski_stepper', 'ski_wallSit', 'ski_spanishSquat', 'ski_stepDown', 'ski_lateral_step', 'ski_copenhagen', 'ski_suitcaseCarry'] },
 };
 
