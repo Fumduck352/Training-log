@@ -297,6 +297,83 @@ function isSnapshotExpired(snap, currentMonthIndex) {
   return !!snap && (currentMonthIndex - snap.monthIndex) >= 2;
 }
 
+// ---- Ski Training programme (temporary block for Tignes, Feb 2027) ----
+// A third programme beside Classic and Rotation. It uses its own ski_ ids,
+// so logging, editing or resetting here never touches the strength weights.
+// Starting weights are copied once from the matching strength exercise.
+// Phases: [sets, repMin, repMax] for build, heavy, ski-style, ease-off.
+const SKI_PHASE_NAMES = ['Build', 'Heavier', 'Ski efforts', 'Ease off'];
+
+function getSkiPhase(now) {
+  const { year, month, day } = getLondonDateParts(now || new Date());
+  const d = year * 10000 + month * 100 + day;
+  if (d >= 20270208) return 3;
+  if (d >= 20270201) return 2;
+  if (d >= 20270118) return 1;
+  return 0;
+}
+
+function skiEx(source, name, phases, extra) {
+  const base = source ? ALL_EXERCISES[source] : {};
+  const [sets, repMin, repMax] = phases[0];
+  return { unit: 'kg', increment: 2.5, weight: 0, needsWeight: true, ...base, ...extra,
+    name: name + ' (Ski)', source, phases, sets, repMin, repMax, ski: true,
+    strengthFocus: false, caution: false, note: extra && extra.note };
+}
+const timed = (name, secs, sets, note) => skiEx(null, name, sets.map(n => [n, 0, 0]),
+  { weight: secs, unit: 'sec', increment: 5, noReps: true, needsWeight: false, effortLabel: 'holds', setLabel: 'Hold', note });
+
+const SKI_EXERCISES = {
+  ski_legPress:      skiEx('legPress', 'Leg Press', [[3,10,10],[4,6,6],[3,8,8],[2,8,8]], { increment: 5, note: 'Only as deep as is comfortable, 3 seconds down. Knee pain no more than 3/10.' }),
+  ski_rdl:           skiEx('rdl', 'RDL', [[3,8,8],[4,6,6],[3,6,6],[2,6,6]]),
+  ski_reverseLunge:  skiEx('reverseLunge', 'Reverse Lunge', [[3,8,8],[3,8,8],[2,8,8],[1,8,8]], { note: 'Reps are per leg.' }),
+  ski_legCurl:       skiEx('legCurlMachine', 'Leg Curl', [[3,10,10],[3,8,8],[2,8,8],[2,8,8]]),
+  ski_calfRaises:    skiEx('calfRaises', 'Calf Raises', [[3,15,15],[3,12,12],[2,12,12],[1,12,12]]),
+
+  ski_dbPress:       skiEx('flatDumbbellPress', 'Flat Dumbbell Press', [[3,6,8],[3,6,8],[3,6,8],[2,6,8]]),
+  ski_shoulderPress: skiEx('shoulderPress', 'Shoulder Press', [[2,6,8],[2,6,8],[2,6,8],[1,6,8]]),
+  ski_pulldown:      skiEx('underhandLatPulldown', 'Underhand Lat Pulldown', [[3,6,8],[3,6,8],[3,6,8],[2,6,8]]),
+  ski_row:           skiEx('singleArmRow', 'Single Arm Row', [[3,6,8],[3,6,8],[3,6,8],[2,6,8]]),
+  ski_lateral:       skiEx('cableLateral', 'Cable Lateral Raise', [[2,12,12],[2,12,12],[2,12,12],[1,12,12]], { note: 'Keep the right arm comfortable.' }),
+  ski_curl:          skiEx('barbellCurl', 'Barbell Curl', [[3,8,10],[3,8,10],[2,8,10],[1,8,10]]),
+  ski_pressdown:     skiEx('straightBarPressdown', 'Straight-Bar Pressdown', [[3,8,10],[3,8,10],[2,8,10],[1,8,10]]),
+  ski_backExtension: skiEx(null, 'Back Extension', [[3,10,12],[3,10,12],[2,10,12],[1,10,12]], { needsWeight: false, note: 'Bodyweight to start.' }),
+  ski_bike:          skiEx('uprightBicycle', 'Bike Intervals', [[1,0,0],[1,0,0],[1,0,0],[1,0,0]], { weight: 16, unit: 'min', increment: 1, noReps: true, needsWeight: false, effortLabel: 'session', setLabel: 'Effort',
+    phaseNotes: ['8 x 1 min hard / 1 min easy.', '10 x 1 min hard / 1 min easy.', '6 x 90 sec hard / 1 min easy.', 'Easy spin only after 10 February.'] }),
+
+  ski_stepper:       skiEx('stepper', 'Stepper', [[1,0,0],[1,0,0],[1,0,0],[1,0,0]], { weight: 10, unit: 'min', increment: 1, noReps: true, needsWeight: false, effortLabel: 'session', setLabel: 'Effort',
+    phaseNotes: ['10 minutes, steady.', '15 minutes, steady.', '15 minutes, steady.', '10 minutes, easy.'] }),
+  ski_wallSit:       timed('Wall Sit', 30, [3,4,4,2], 'Build from 30 to 45 to 60 seconds. Use the pencil to change the time.'),
+  ski_spanishSquat:  timed('Spanish Squat Hold', 30, [4,4,3,2], 'Band behind knees. Build from 30 to 40 to 45 seconds.'),
+  ski_stepDown:      skiEx(null, 'Step-Down', [[3,8,8],[3,10,10],[3,10,10],[2,8,8]], { needsWeight: false, note: 'Low step, slow lowering. Reps are per leg.' }),
+  ski_lateral_step:  skiEx(null, 'Lateral Step / Bound', [[3,10,10],[3,6,6],[4,8,8],[2,6,6]], { needsWeight: false,
+    phaseNotes: ['Steps only. Reps are per side.', 'Bounds only if knees are settled, otherwise keep stepping.', 'Bounds only if knees are settled, otherwise keep stepping.', 'Light and easy.'] }),
+  ski_copenhagen:    timed('Copenhagen Plank', 15, [2,3,3,2], 'Each side. Build from 15 to 20 to 25 seconds.'),
+  ski_suitcaseCarry: skiEx('suitcaseCarry', 'Suitcase Carry', [[2,0,0],[2,0,0],[2,0,0],[1,0,0]], { note: '30 seconds each side.' }),
+};
+Object.assign(ALL_EXERCISES, SKI_EXERCISES);
+
+const SKI_DAYS = {
+  '1': { label: 'Ski Legs',  exercises: ['ski_legPress', 'ski_rdl', 'ski_reverseLunge', 'ski_legCurl', 'ski_calfRaises'] },
+  '2': { label: 'Ski Upper', exercises: ['ski_dbPress', 'ski_shoulderPress', 'ski_pulldown', 'ski_row', 'ski_lateral', 'ski_curl', 'ski_pressdown', 'ski_backExtension', 'ski_bike'] },
+  '3': { label: 'Ski Fit',   exercises: ['ski_stepper', 'ski_wallSit', 'ski_spanishSquat', 'ski_stepDown', 'ski_lateral_step', 'ski_copenhagen', 'ski_suitcaseCarry'] },
+};
+
+// The card's sets/reps/note for today's phase.
+function applySkiPhase(ex, phase) {
+  if (!ex.ski) return ex;
+  const [sets, repMin, repMax] = ex.phases[phase];
+  return { ...ex, sets, repMin, repMax, note: ex.phaseNotes ? ex.phaseNotes[phase] : ex.note };
+}
+
+function defaultSkiMeta() {
+  return { week: 1, completedDays: { 1: { '1': false, '2': false, '3': false } } };
+}
+
+const PROGRAMME_NAMES = { classic: 'Classic', rotation: 'Monthly Rotation', ski: 'Ski Training' };
+const PROGRAMME_BUTTONS = { classic: '📋 Classic', rotation: '📅 Rotation', ski: '⛷️ Ski' };
+const NEXT_PROGRAMME = { classic: 'rotation', rotation: 'ski', ski: 'classic' };
+
 function defaultRotationDaySnapshots() {
   return { 1: { '1': null, '2': null, '3': null, '4': null }, 2: { '1': null, '2': null, '3': null, '4': null } };
 }
@@ -358,8 +435,9 @@ function updateRotationMetaAfterAction(rotationMeta, week, dayNum, coveredIds, a
 // pack references for rotation (including the handful of ids shared with
 // classic), or just EXERCISES' own keys for classic. Used to scope
 // "Reset" so it never touches the other programme's data.
-function getProgrammeExerciseIds(isRotation) {
-  if (!isRotation) return Object.keys(EXERCISES);
+function getProgrammeExerciseIds(programme) {
+  if (programme === 'ski') return Object.keys(SKI_EXERCISES);
+  if (programme !== 'rotation') return Object.keys(EXERCISES);
   const ids = new Set();
   Object.values(ROTATION_PACKS).forEach(pack => {
     Object.values(pack).forEach(week => {
@@ -415,6 +493,14 @@ function normalizeState(loaded) {
       if (s[id].needsWeight === undefined) s[id].needsWeight = false;
     }
   });
+  Object.entries(SKI_EXERCISES).forEach(([id, ex]) => {
+    const from = ex.source && loaded[ex.source];
+    if (loaded[id] || !from) return;
+    // Timed and minutes-based entries keep their own defaults.
+    if (ex.unit === 'sec' || ex.unit === 'min') return;
+    s[id] = { ...s[id], weight: from.weight, weightL: from.weightL, weightR: from.weightR, needsWeight: !!from.needsWeight };
+  });
+  if (!s.__ski) s.__ski = defaultSkiMeta();
   if (!s.__meta) {
     s.__meta = defaultMeta();
   } else {
@@ -497,11 +583,11 @@ function resolveVerdict(marks, buttonPressed, numSets) {
   const touched = marks.filter(Boolean);
   if (touched.length === 0) return buttonPressed;
 
-  if (numSets === 3) {
+  if (numSets >= 3) {
     const easyCount = touched.filter(m => m === 'easy').length;
     const hardCount = touched.filter(m => m === 'hard').length;
-    if (easyCount >= 2) return 'easy';
-    if (hardCount >= 2) return 'hard';
+    if (easyCount > numSets / 2) return 'easy';
+    if (hardCount > numSets / 2) return 'hard';
     return buttonPressed; // genuine tie fallback
   }
 
@@ -540,6 +626,7 @@ function applyVerdict(ex, cur, verdict) {
 // else gets a shorter default. Carries/holds get a flat 60s.
 function getRestSeconds(ex) {
   if (ex.noReps) return 60;
+  if (ex.ski) return 90;
   return ex.strengthFocus ? 150 : 75;
 }
 
@@ -653,6 +740,14 @@ A day you've already completed keeps the exact exercises it was done with, even 
 If a completed day sits frozen on an old pack for 2 months without you ever finishing that week, it automatically expires: it goes back to showing as not-done, and picks up whichever pack is current. This stops a half-finished week from being stuck on ancient exercises indefinitely.
 
 Brand-new exercises in Rotation show a red "set your starting weight" notice until you edit their weight once with the ✏️ pencil — after that it logs normally. A handful of exercise names are intentionally shared with Classic (e.g. Leg Press, Preacher Curl) because they're the exact same movement — their weight carries over.`,
+  },
+  {
+    title: 'Ski Training Programme',
+    body: `A third programme for the ski block. Tap the programme button at the top to cycle Classic → Rotation → Ski. It has three days: Legs, Upper and Ski Fit, plus two 6.5 km walks a week (not logged here).
+
+Ski weights are kept separately from your strength weights. They start as a copy, and nothing you log in Ski changes Classic or Rotation.
+
+Sets and reps change by date: Build to 17 January, Heavier 18–31 January, Ski efforts 1–7 February, Ease off from 8 February. Nothing hard after 10 February.`,
   },
   {
     title: 'History',
@@ -829,7 +924,7 @@ function HistoryModal({ sessionLog, exData, profileName, onClose }) {
                 <div style={{ fontSize: 12, color: '#78716c' }}>{formatLogDate(e.date)}</div>
               </div>
               <div style={{ fontSize: 11, color: '#78716c', marginBottom: 6 }}>
-                {e.programme === 'rotation' ? `Rotation${e.packId ? ` · Pack ${e.packId}` : ''}` : 'Classic'}
+                {e.programme === 'rotation' ? `Rotation${e.packId ? ` · Pack ${e.packId}` : ''}` : e.programme === 'ski' ? 'Ski Training' : 'Classic'}
               </div>
               <div style={{ fontSize: 12, color: '#a8a29e', display: 'flex', flexWrap: 'wrap', gap: '4px 10px' }}>
                 {e.exercises.map(ex => (
@@ -1049,7 +1144,12 @@ function ExerciseCard({ id, ex, data, onLog, onSaveNotes, onEditWeight, skipped,
 
       {open && !skipped && (
         <div style={{ borderTop: '1px solid #292524', padding: '12px 14px' }}>
-          {!ex.noReps && (
+          {ex.ski && !ex.noReps && (
+            <div style={{ fontSize: 12, color: '#93c5fd', background: 'rgba(29,78,216,0.15)', border: '1px solid rgba(29,78,216,0.4)', borderRadius: 8, padding: '7px 10px', marginBottom: 10 }}>
+              ⛷️ Keep 2–3 reps spare. Knee pain no more than 3/10.
+            </div>
+          )}
+          {!ex.ski && !ex.noReps && (
             ex.strengthFocus ? (
               <div style={{ fontSize: 12, color: '#93c5fd', background: 'rgba(29,78,216,0.15)', border: '1px solid rgba(29,78,216,0.4)', borderRadius: 8, padding: '7px 10px', marginBottom: 10 }}>
                 💪 Heavy, low reps — push close to failure ({ex.repMin}–{ex.repMax})
@@ -1327,7 +1427,7 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
   };
 
   const handleLog = (id, sets, marks, verdict, note) => {
-    const ex = ALL_EXERCISES[id];
+    const ex = applySkiPhase(ALL_EXERCISES[id], skiPhase);
     const cur = exData[id];
     const today = new Date().toISOString().slice(0,10);
     const historySets = sets.map((s, i) => ex.noReps ? { mark: marks[i] } : { reps: s.reps, mark: marks[i] });
@@ -1348,8 +1448,10 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
 
     const nextLoggedIds = loggedIds.includes(id) ? loggedIds : [...loggedIds, id];
     const coveredIds = [...nextLoggedIds, ...skippedIds];
-    const metaKey = isRotation ? '__rotation' : '__meta';
-    const nextMeta = isRotation
+    const metaKey = isSki ? '__ski' : isRotation ? '__rotation' : '__meta';
+    const nextMeta = isSki
+      ? { ...exData.__ski, completedDays: { 1: { ...exData.__ski.completedDays[1], [day]: daysForWeek[day].exercises.every(x => coveredIds.includes(x)) } } }
+      : isRotation
       ? updateRotationMetaAfterAction(exData.__rotation, week, day, coveredIds, activePack, daysForWeek[day].exercises, currentMonthIndex)
       : updateMetaAfterAction(exData.__meta, week, day, coveredIds);
     const sessionLog = logDayCompletionIfNeeded(exData.__sessionLog, completedDaysForWeek[day], nextMeta.completedDays[week][day], programme, week, day, daysForWeek[day], nextLoggedIds, skippedIds);
@@ -1372,8 +1474,10 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
     const nextSkippedIds = skippedIds.includes(id) ? skippedIds.filter(x => x !== id) : [...skippedIds, id];
 
     const coveredIds = [...loggedIds, ...nextSkippedIds];
-    const metaKey = isRotation ? '__rotation' : '__meta';
-    const nextMeta = isRotation
+    const metaKey = isSki ? '__ski' : isRotation ? '__rotation' : '__meta';
+    const nextMeta = isSki
+      ? { ...exData.__ski, completedDays: { 1: { ...exData.__ski.completedDays[1], [day]: daysForWeek[day].exercises.every(x => coveredIds.includes(x)) } } }
+      : isRotation
       ? updateRotationMetaAfterAction(exData.__rotation, week, day, coveredIds, activePack, daysForWeek[day].exercises, currentMonthIndex)
       : updateMetaAfterAction(exData.__meta, week, day, coveredIds);
     const sessionLog = logDayCompletionIfNeeded(exData.__sessionLog, completedDaysForWeek[day], nextMeta.completedDays[week][day], programme, week, day, daysForWeek[day], loggedIds, nextSkippedIds);
@@ -1387,16 +1491,18 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
   // that are deliberately shared between the two (e.g. legPress) do reset
   // in both views, since they're genuinely the same stored weight.
   const handleReset = async () => {
-    const label = isRotation ? 'Monthly Rotation' : 'Classic';
-    const otherLabel = isRotation ? 'Classic' : 'Monthly Rotation';
-    if (!window.confirm(`Reset ${label} progress back to starting weights? This won't touch ${otherLabel}.`)) return;
-    const idsToReset = getProgrammeExerciseIds(isRotation);
+    const label = PROGRAMME_NAMES[programme];
+    if (!window.confirm(`Reset ${label} progress back to starting weights? This won't touch your other programmes.`)) return;
     const resetExercises = {};
-    idsToReset.forEach(id => { resetExercises[id] = defaultExerciseState(id, ALL_EXERCISES[id]); });
-    const metaKey = isRotation ? '__rotation' : '__meta';
-    const resetMeta = isRotation ? defaultRotationMeta() : defaultMeta();
-    const programmeToReset = isRotation ? 'rotation' : 'classic';
-    const sessionLog = exData.__sessionLog.filter(e => e.programme !== programmeToReset);
+    getProgrammeExerciseIds(programme).forEach(id => { resetExercises[id] = defaultExerciseState(id, ALL_EXERCISES[id]); });
+    const resetMeta = isSki ? defaultSkiMeta() : isRotation ? defaultRotationMeta() : defaultMeta();
+    const sessionLog = exData.__sessionLog.filter(e => e.programme !== programme);
+    const metaKey = isSki ? '__ski' : isRotation ? '__rotation' : '__meta';
+    // Ski restarts from your current strength weights, not the code defaults.
+    if (isSki) Object.entries(SKI_EXERCISES).forEach(([id, ex]) => {
+      const from = ex.source && ex.unit !== 'sec' && ex.unit !== 'min' && exData[ex.source];
+      if (from) resetExercises[id] = { ...resetExercises[id], weight: from.weight, weightL: from.weightL, weightR: from.weightR, needsWeight: !!from.needsWeight };
+    });
     await persist({ ...exData, ...resetExercises, [metaKey]: resetMeta, __sessionLog: sessionLog });
     setDay('1');
     setLoggedIds([]);
@@ -1418,6 +1524,15 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
   // Only touches completedDays once you explicitly confirm — all 4 days
   // stay green (and the week stays put) for as long as you like otherwise.
   const handleConfirmWeekComplete = () => {
+    if (isSki) {
+      if (!window.confirm('Ski week complete — clear its days and start again?')) return;
+      persist({ ...exData, __ski: defaultSkiMeta() });
+      setDay('1');
+      setLoggedIds([]);
+      setSkippedIds([]);
+      setSessionDone(false);
+      return;
+    }
     const nextWeek = week === 1 ? 2 : 1;
     if (!window.confirm(`Week ${week} complete — clear its days and start Week ${nextWeek}?`)) return;
     const completedDays = { ...activeMeta.completedDays, [week]: defaultCompletedDays() };
@@ -1437,9 +1552,8 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
   // own week/day-completion state (__meta vs __rotation) — nothing here
   // is shared, so switching back later shows exactly what was left.
   const handleToggleProgramme = () => {
-    const nextProgramme = programme === 'rotation' ? 'classic' : 'rotation';
-    const label = nextProgramme === 'rotation' ? 'Monthly Rotation' : 'Classic';
-    if (!window.confirm(`Switch to the ${label} programme? Your progress in both is kept separately.`)) return;
+    const nextProgramme = NEXT_PROGRAMME[programme] || 'classic';
+    if (!window.confirm(`Switch to the ${PROGRAMME_NAMES[nextProgramme]} programme? Progress in each is kept separately.`)) return;
     persist({ ...exData, __programme: nextProgramme });
     setDay('1');
     setLoggedIds([]);
@@ -1451,10 +1565,12 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
   const isRotation = programme === 'rotation';
   const activePack = resolveActivePack();
   const currentMonthIndex = resolveMonthsElapsed();
-  const activeMeta = exData && (isRotation ? exData.__rotation : exData.__meta);
+  const isSki = programme === 'ski';
+  const skiPhase = getSkiPhase();
+  const activeMeta = exData && (isSki ? exData.__ski : isRotation ? exData.__rotation : exData.__meta);
   const week = activeMeta && activeMeta.week;
-  const daysForWeek = exData && (isRotation ? getRotationDaysForWeek(exData.__rotation, activePack, week, currentMonthIndex) : WEEKS[week]);
-  const completedDaysForWeek = exData && (isRotation ? getEffectiveRotationCompletedDays(exData.__rotation, week, currentMonthIndex) : activeMeta.completedDays[week]);
+  const daysForWeek = exData && (isSki ? SKI_DAYS : isRotation ? getRotationDaysForWeek(exData.__rotation, activePack, week, currentMonthIndex) : WEEKS[week]);
+  const completedDaysForWeek = exData && (isSki ? activeMeta.completedDays[1] : isRotation ? getEffectiveRotationCompletedDays(exData.__rotation, week, currentMonthIndex) : activeMeta.completedDays[week]);
   const allLogged = exData && daysForWeek[day].exercises.every(id => loggedIds.includes(id) || skippedIds.includes(id));
   const weekAllComplete = exData && Object.keys(daysForWeek).every(d => completedDaysForWeek[d]);
 
@@ -1489,14 +1605,16 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
           onClick={handleToggleProgramme}
           style={{ flex: 1, fontSize: 12, fontWeight: 600, padding: '6px 4px', background: '#1d4ed8', border: '1px solid #1d4ed8', color: '#fff', borderRadius: 8, cursor: 'pointer' }}
         >
-          {isRotation ? '📅 Rotation' : '📋 Classic'} ⇄
+          {PROGRAMME_BUTTONS[programme]} ⇄
         </button>
+        {!isSki && (
         <button
           onClick={handleForceWeekSwitch}
           style={{ flex: 1, fontSize: 12, fontWeight: 600, padding: '6px 4px', background: '#1d4ed8', border: '1px solid #1d4ed8', color: '#fff', borderRadius: 8, cursor: 'pointer' }}
         >
           Week {week === 1 ? 2 : 1} →
         </button>
+        )}
         <button
           onClick={() => setHistoryOpen(true)}
           style={{ flex: 1, fontSize: 12, fontWeight: 600, padding: '6px 4px', background: '#1d4ed8', border: '1px solid #1d4ed8', color: '#fff', borderRadius: 8, cursor: 'pointer' }}
@@ -1513,7 +1631,7 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
       </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
         <div style={{ fontSize: 12, color: '#78716c' }}>
-          Week {week} · Day {day} — {daysForWeek[day].label}
+          {isSki ? SKI_PHASE_NAMES[skiPhase] : `Week ${week}`} · Day {day} — {daysForWeek[day].label}
           {isRotation && <> · Pack {daysForWeek[day].packId}</>}
         </div>
         <button
@@ -1550,7 +1668,7 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
           onClick={handleConfirmWeekComplete}
           style={{ width: '100%', padding: 10, borderRadius: 8, background: '#166534', border: '1px solid #16a34a', color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer', marginBottom: 16 }}
         >
-          ✅ Week {week} Complete — Start Week {week === 1 ? 2 : 1}
+          {isSki ? '✅ Ski week complete — start again' : `✅ Week ${week} Complete — Start Week ${week === 1 ? 2 : 1}`}
         </button>
       )}
 
@@ -1571,7 +1689,7 @@ function TrainingLog({ profileId, profileName, onSwitchProfile }) {
           {daysForWeek[day].exercises.map((id, idx) => (
             <ExerciseCard
               key={`${week}-${day}-${id}-${idx}`}
-              id={id} ex={ALL_EXERCISES[id]} data={exData[id]}
+              id={id} ex={applySkiPhase(ALL_EXERCISES[id], skiPhase)} data={exData[id]}
               onLog={handleLog} onSaveNotes={handleSaveNotes} onEditWeight={handleEditWeight}
               skipped={skippedIds.includes(id)} onSkip={handleSkip}
               profileId={profileId}
