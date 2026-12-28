@@ -67,6 +67,8 @@ const EXERCISES = {
   singleArmRow:   { name: 'Single Arm Row',      sets: 3, strengthFocus: true, repMin: 6, repMax: 8, weight: 22,   unit: 'kg',      increment: 2, video: 'https://youtu.be/hxhRrc3NT44' },
   ezBarCurl:      { name: 'EZ Bar Curl',         sets: 3, repMin: 8,  repMax: 8,  weight: 30,   unit: 'kg',      increment: 2.5, caution: true, note: 'Watch right elbow', video: 'https://youtu.be/SxOSviW-wJU' },
   farmersCarry:   { name: "Farmer's Carry",      sets: 3, repMin: 0,  repMax: 0,  weight: 20,   unit: 'kg/hand', increment: 2.5, noReps: true },
+  rearDeltFly:    { name: 'Rear Delt Fly',       sets: 2, repMin: 12, repMax: 12, weight: 4,    unit: 'kg',      increment: 1,   needsWeight: true, note: 'Light. Stop if the elbow hurts' },
+  proneYRaise:    { name: 'Prone Y Raise',       sets: 2, repMin: 12, repMax: 12, weight: 2,    unit: 'kg',      increment: 1,   needsWeight: true, note: 'Chest on incline bench, very light. Stop if the elbow hurts' },
   legPress:       { name: 'Leg Press',           sets: 3, strengthFocus: true, repMin: 6, repMax: 8,  weight: 82,   unit: 'kg',      increment: 5, video: 'https://youtu.be/vVK6m3V-8aE' },
   rdl:            { name: 'RDL',                 sets: 3, strengthFocus: true, repMin: 6, repMax: 8,  weight: 55,   unit: 'kg',      increment: 2.5, video: 'https://youtu.be/GQn0TkXuC3Y' },
   walkingLunges:  { name: 'Walking Lunges',      sets: 3, repMin: 10, repMax: 12, weight: 14,   unit: 'kg DBs',  increment: 2 },
@@ -87,13 +89,13 @@ const EXERCISES = {
 const WEEKS = {
   1: {
     '1': { label: 'Push',        exercises: ['inclinePress', 'flatBench', 'shoulderPress', 'cableLateral', 'ropePressdown', 'lowHighFly'] },
-    '2': { label: 'Pull',        exercises: ['latPulldown', 'singleArmRow', 'ezBarCurl', 'farmersCarry'] },
+    '2': { label: 'Pull',        exercises: ['latPulldown', 'singleArmRow', 'ezBarCurl', 'farmersCarry', 'rearDeltFly', 'proneYRaise'] },
     '3': { label: 'Legs',        exercises: ['legPress', 'rdl', 'walkingLunges', 'seatedLegCurl', 'proneLegCurl', 'calfRaises'] },
     '4': { label: 'Accessory',   exercises: ['closeGripBench', 'preacherCurl', 'hammerCurl', 'ropePressdown'] },
   },
   2: {
     '1': { label: 'Back & Chest',      exercises: ['latPulldown', 'flatBench', 'singleArmRow', 'inclinePress', 'lowHighFly'] },
-    '2': { label: 'Arms & Shoulders',  exercises: ['shoulderPress', 'cableLateral', 'ezBarCurl', 'ropePressdown', 'hammerCurl', 'closeGripBench'] },
+    '2': { label: 'Arms & Shoulders',  exercises: ['shoulderPress', 'cableLateral', 'ezBarCurl', 'ropePressdown', 'hammerCurl', 'closeGripBench', 'rearDeltFly', 'proneYRaise'] },
     '3': { label: 'Legs',              exercises: ['legPress', 'rdl', 'walkingLunges', 'seatedLegCurl', 'proneLegCurl', 'calfRaises'] },
     '4': { label: 'Conditioning',      exercises: ['landmineTwist', 'kettlebellHalo', 'suitcaseCarry'] },
   },
@@ -182,13 +184,13 @@ const ROTATION_PACKS = {
   A: {
     1: {
       '1': { exercises: ['flatBench', 'barbellOverheadPress', 'flatDumbbellFly', 'dumbbellLateralRaise', 'ropePressdown'] },
-      '2': { exercises: ['latPulldown', 'horizontalMachineRow', 'straightArmPulldown', 'closeGripEzBarCurl', 'hammerCurl', 'frontPlank'] },
+      '2': { exercises: ['latPulldown', 'horizontalMachineRow', 'straightArmPulldown', 'closeGripEzBarCurl', 'hammerCurl', 'frontPlank', 'rearDeltFly', 'proneYRaise'] },
       '3': { exercises: ['legPress', 'rdl', 'legCurlMachine', 'reverseLunge', 'calfRaises'] },
       '4': { exercises: ['rowingMachine', 'preacherCurl', 'cableHammerCurl', 'straightBarPressdown', 'overheadRopeExtension'] },
     },
     2: {
       '1': { exercises: ['inclinePress', 'machineShoulderPress', 'lowHighFly', 'cableReverseFly', 'vBarPressdown'] },
-      '2': { exercises: ['triBarLatPulldown', 'singleArmRow', 'dumbbellPullover', 'preacherCurl', 'hangingLegRaise'] },
+      '2': { exercises: ['triBarLatPulldown', 'singleArmRow', 'dumbbellPullover', 'preacherCurl', 'hangingLegRaise', 'rearDeltFly', 'proneYRaise'] },
       '3': { exercises: ['backSquat', 'hipThrust', 'legCurlMachine', 'forwardLunge', 'legPressCalfRaise'] },
       '4': { exercises: ['crossTrainer', 'barbellCurl', 'inclineHammerCurl', 'splitRopePressdown', 'closeGripBench'] },
     },
@@ -196,13 +198,13 @@ const ROTATION_PACKS = {
   B: {
     1: {
       '1': { exercises: ['flatDumbbellPress', 'shoulderPress', 'inclineCableFly', 'cableLateral', 'straightBarPressdown'] },
-      '2': { exercises: ['underhandLatPulldown', 'singleArmRow', 'straightArmPulldown', 'barbellCurl', 'cableHammerCurl', 'russianTwist'] },
+      '2': { exercises: ['underhandLatPulldown', 'singleArmRow', 'straightArmPulldown', 'barbellCurl', 'cableHammerCurl', 'russianTwist', 'rearDeltFly', 'proneYRaise'] },
       '3': { exercises: ['backSquat', 'legCurlMachine', 'legExtension', 'forwardLunge', 'dumbbellCalfRaise'] },
       '4': { exercises: ['inclineTreadmillWalk', 'ezBarCurl', 'hammerCurl', 'ropePressdown', 'singleArmOverheadTricepsExtension'] },
     },
     2: {
       '1': { exercises: ['inclineSmithPress', 'barbellOverheadPress', 'declineCableFly', 'dumbbellReverseFly', 'splitRopePressdown'] },
-      '2': { exercises: ['shoulderWidthLatPulldown', 'wideGripCableRow', 'dumbbellPullover', 'spiderCurl', 'zottmanCurl', 'frontPlank'] },
+      '2': { exercises: ['shoulderWidthLatPulldown', 'wideGripCableRow', 'dumbbellPullover', 'spiderCurl', 'zottmanCurl', 'frontPlank', 'rearDeltFly', 'proneYRaise'] },
       '3': { exercises: ['legPress', 'rdl', 'legCurlMachine', 'reverseLunge', 'calfRaises'] },
       '4': { exercises: ['uprightBicycle', 'preacherCurl', 'dumbbellSupinationCurl', 'vBarPressdown', 'closeGripBench'] },
     },
@@ -210,13 +212,13 @@ const ROTATION_PACKS = {
   C: {
     1: {
       '1': { exercises: ['inclinePress', 'machineShoulderPress', 'flatCableCrossover', 'dumbbellLateralRaise', 'overheadRopeExtension'] },
-      '2': { exercises: ['triBarLatPulldown', 'pendlayRow', 'straightArmPulldown', 'preacherCurl', 'hammerCurl', 'hangingLegRaise'] },
+      '2': { exercises: ['triBarLatPulldown', 'pendlayRow', 'straightArmPulldown', 'preacherCurl', 'hammerCurl', 'hangingLegRaise', 'rearDeltFly', 'proneYRaise'] },
       '3': { exercises: ['cyclistSquat', 'hipThrust', 'legCurlMachine', 'reverseLunge', 'legPressCalfRaise'] },
       '4': { exercises: ['stepper', 'straightBarCurl', 'cableHammerCurl', 'ropePressdown', 'closeGripBench'] },
     },
     2: {
       '1': { exercises: ['flatBench', 'shoulderPress', 'inclineDumbbellFly', 'cableReverseFly', 'vBarPressdown'] },
-      '2': { exercises: ['latPulldown', 'underhandEzBarRow', 'straightArmPulldown', 'inclineDumbbellCurl', 'stabilityBallCrunch'] },
+      '2': { exercises: ['latPulldown', 'underhandEzBarRow', 'straightArmPulldown', 'inclineDumbbellCurl', 'stabilityBallCrunch', 'rearDeltFly', 'proneYRaise'] },
       '3': { exercises: ['legPress', 'rdl', 'legExtension', 'forwardLunge', 'dumbbellCalfRaise'] },
       '4': { exercises: ['rowingMachine', 'ezBarCurl', 'dumbbellSupinationCurl', 'straightBarPressdown', 'singleArmOverheadTricepsExtension'] },
     },
@@ -224,13 +226,13 @@ const ROTATION_PACKS = {
   D: {
     1: {
       '1': { exercises: ['inclineSmithPress', 'barbellOverheadPress', 'declineCableCrossover', 'dumbbellReverseFly', 'splitRopePressdown'] },
-      '2': { exercises: ['shoulderWidthLatPulldown', 'verticalGripMachineRow', 'dumbbellPullover', 'spiderCurl', 'cableHammerCurl', 'frontPlank'] },
+      '2': { exercises: ['shoulderWidthLatPulldown', 'verticalGripMachineRow', 'dumbbellPullover', 'spiderCurl', 'cableHammerCurl', 'frontPlank', 'rearDeltFly', 'proneYRaise'] },
       '3': { exercises: ['backSquat', 'legCurlMachine', 'legExtension', 'reverseLunge', 'calfRaises'] },
       '4': { exercises: ['crossTrainer', 'preacherCurl', 'zottmanCurl', 'vBarPressdown', 'closeGripBench'] },
     },
     2: {
       '1': { exercises: ['flatDumbbellPress', 'shoulderPress', 'flatDumbbellFly', 'cableLateral', 'ropePressdown'] },
-      '2': { exercises: ['underhandLatPulldown', 'horizontalMachineRow', 'straightArmPulldown', 'closeGripEzBarCurl', 'hammerCurl', 'hangingLegRaise'] },
+      '2': { exercises: ['underhandLatPulldown', 'horizontalMachineRow', 'straightArmPulldown', 'closeGripEzBarCurl', 'hammerCurl', 'hangingLegRaise', 'rearDeltFly', 'proneYRaise'] },
       '3': { exercises: ['legPress', 'hipThrust', 'legCurlMachine', 'forwardLunge', 'legPressCalfRaise'] },
       '4': { exercises: ['inclineTreadmillWalk', 'barbellCurl', 'inclineDumbbellCurl', 'straightBarPressdown', 'overheadRopeExtension'] },
     },
